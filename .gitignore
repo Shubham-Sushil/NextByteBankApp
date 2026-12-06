@@ -1,0 +1,19 @@
+# Database credentials and secrets
+**/database.properties
+.env
+.env.*
+!.env.example
+
+# Maven build output
+target/
+
+# IDE files
+.idea/
+.vscode/
+
+# macOS files
+.DS_Store
+
+# Logs
+*.log
+.idea/
