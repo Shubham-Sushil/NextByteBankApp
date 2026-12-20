@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextByte Bank - Transaction History</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Main Card Container */
+        .container {
+            width: 100%;
+            max-width: 850px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid #d9e2ec;
+        }
+
+        /* Top Dark Blue Header */
+        .header {
+            background-color: #0b2d5c;
+            color: #ffffff;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .content {
+            padding: 25px;
+        }
+
+        .page-title {
+            text-align: center;
+            color: #102a43;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        /* Search Bar Section */
+        .search-bar {
+            display: flex;
+            margin-bottom: 18px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #bcccdc;
+            border-right: none;
+            border-radius: 6px 0 0 6px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-bar input:focus {
+            border-color: #1d5ca8;
+        }
+
+        .search-btn {
+            background-color: #1d5ca8;
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 6px 6px 0;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .search-btn:hover {
+            background-color: #14437d;
+        }
+
+        /* Filters Section */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .filter-group label {
+            font-size: 14px;
+            color: #334e68;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #bcccdc;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #243b53;
+            background-color: #fff;
+            outline: none;
+        }
+
+        /* Transaction Table */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        thead {
+            background-color: #0b2d5c;
+            color: #ffffff;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        tbody tr:hover {
+            background-color: #eef2f6;
+        }
+
+        .amount-credit {
+            color: #15803d;
+            font-weight: 600;
+        }
+
+        .amount-debit {
+            color: #b91c1c;
+            font-weight: 600;
+        }
+
+        .action-btn {
+            background-color: #1d5ca8;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .action-btn:hover {
+            background-color: #14437d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Bank Header -->
+        <div class="header">
+            <span>🏛️</span>
+            <span>NextByte Bank</span>
+        </div>
+
+        <div class="content">
+            <h2 class="page-title">Transaction History</h2>
+
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <input type="text" placeholder="Search by Transaction ID or Account No.">
+                <button class="search-btn" title="Search">🔍</button>
+            </div>
+
+            <!-- Date & Type Filters -->
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="from-date">From Date</label>
+                    <input type="date" id="from-date">
+                </div>
+
+                <div class="filter-group">
+                    <label for="to-date">To Date</label>
+                    <input type="date" id="to-date">
+                </div>
+
+                <div class="filter-group">
+                    <label for="txn-type">Type</label>
+                    <select id="txn-type">
+                        <option value="all">All</option>
+                        <option value="credit">Credit</option>
+                        <option value="debit">Debit</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Transaction Table -->
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Txn ID</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>19 Dec 2026, 10:30 AM</td>
+                            <td>TXN1001</td>
+                            <td>Credit</td>
+                            <td class="amount-credit">+ ₹5,000.00</td>
+                            <td><button class="action-btn">View</button></td>
+                        </tr>
+                        <tr>
+                            <td>18 Dec 2026, 04:15 PM</td>
+                            <td>TXN1002</td>
+                            <td>Debit</td>
+                            <td class="amount-debit">- ₹1,200.00</td>
+                            <td><button class="action-btn">View</button></td>
+                        </tr>
+                        <tr>
+                            <td>17 Dec 2026, 11:05 AM</td>
+                            <td>TXN1003</td>
+                            <td>Debit</td>
+                            <td class="amount-debit">- ₹450.00</td>
+                            <td><button class="action-btn">View</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

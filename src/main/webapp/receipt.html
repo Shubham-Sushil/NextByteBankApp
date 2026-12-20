@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextByte Bank - Transaction Receipt</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Main Card Container */
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid #d9e2ec;
+        }
+
+        /* Top Dark Blue Header */
+        .header {
+            background-color: #0b2d5c;
+            color: #ffffff;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .content {
+            padding: 25px 30px;
+        }
+
+        /* Receipt Title with Checkmark */
+        .receipt-title {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 22px;
+            color: #102a43;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .check-icon {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 26px;
+            height: 26px;
+            background-color: #15803d;
+            color: #ffffff;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Receipt Details Table */
+        .receipt-details {
+            border-top: 1px dashed #cbd5e1;
+            border-bottom: 1px dashed #cbd5e1;
+            padding: 15px 0;
+            margin-bottom: 25px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 4px;
+            font-size: 14px;
+        }
+
+        .label {
+            color: #486581;
+            font-weight: 500;
+        }
+
+        .value {
+            color: #102a43;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .status-success {
+            color: #15803d;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* Action Buttons */
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: #1d5ca8;
+            color: #ffffff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #14437d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Bank Header -->
+        <div class="header">
+            <span>🏛️</span>
+            <span>NextByte Bank</span>
+        </div>
+
+        <div class="content">
+            <!-- Receipt Title -->
+            <div class="receipt-title">
+                <span class="check-icon">✔</span>
+                <span>Transaction Receipt</span>
+            </div>
+
+            <!-- Key Details -->
+            <div class="receipt-details">
+                <div class="detail-row">
+                    <span class="label">Transaction ID</span>
+                    <span class="value">NB123456789</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Date & Time</span>
+                    <span class="value">12 Jan 2025, 10:24 AM</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">From Account</span>
+                    <span class="value">1002003001</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">To Account</span>
+                    <span class="value">1002003005</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Amount</span>
+                    <span class="value">₹5,000.00</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Status</span>
+                    <span class="value status-success">SUCCESS</span>
+                </div>
+            </div>
+
+            <!-- Print / Download Buttons -->
+            <div class="actions">
+                <button class="btn" onclick="window.print()">🖨️ Print</button>
+                <button class="btn">⬇️ Download</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+
