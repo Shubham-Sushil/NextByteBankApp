@@ -1,18 +1,19 @@
 package com.nextbyte.bank.controller;
 
+import com.nextbyte.bank.exception.InvalidAgeException;
 import com.nextbyte.bank.manager.AccountManager;
 import com.nextbyte.bank.model.BankAccount;
+import com.nextbyte.bank.model.BankCode;
 import com.nextbyte.bank.model.HdfcBankAccount;
 import com.nextbyte.bank.model.SbiBankAccount;
 import com.nextbyte.bank.service.HdfcAccountService;
 import com.nextbyte.bank.service.SbiAccountService;
-import com.nextbyte.bank.exception.InvalidAgeException;
-
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
 import java.io.IOException;
 import java.time.LocalDate;
 
@@ -31,10 +32,19 @@ public class AccountController extends HttpServlet {
         double balanceAmount = Double.parseDouble(request.getParameter("balanceAmount"));
         LocalDate dob = LocalDate.parse(request.getParameter("dob"));
 
+        BankCode selectedBank = BankCode.fromFormParamOrDefault(bankType);
         BankAccount account;
         AccountManager manager;
 
         try {
+            if (selectedBank == BankCode.HDFC) {
+                account = new HdfcBankAccount();
+                manager = new AccountManager(new HdfcAccountService());
+            } else {
+                account = new SbiBankAccount();
+                manager = new AccountManager(new SbiAccountService());
+            }
+
             if ("hdfc".equalsIgnoreCase(bankType)) {
                 account = new HdfcBankAccount();
                 manager = new AccountManager(new HdfcAccountService());
@@ -55,9 +65,8 @@ public class AccountController extends HttpServlet {
             request.setAttribute("account", account);
             request.getRequestDispatcher("success.jsp").forward(request, response);
 
-        } catch (InvalidAgeException e) {
-            // Catches the checked exception explicitly
-            System.err.println("[WARNING] InvalidAgeException caught in servlet: " + e.getMessage());
+        } catch (InvalidAgeException | IllegalStateException e) {
+            System.err.println("[WARNING] Account creation error in servlet: " + e.getMessage());
             request.setAttribute("errorMessage", e.getMessage());
             request.getRequestDispatcher("form.jsp?bank=" + bankType).forward(request, response);
         }
